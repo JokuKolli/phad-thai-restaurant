@@ -226,12 +226,6 @@
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-inner > * { animation: none; opacity: 1; transform: none; }
-    .heading, .dish, .story-photo, .menu-photo-stack img, .map-frame, .hours-list, .contact-list {
-      opacity: 1; transform: none; transition: none;
-    }
-  }
 </style>
 </head>
 <body>
@@ -481,7 +475,7 @@
     '.heading, .dish, .story-photo, .menu-photo-stack img, .map-frame, .hours-list, .contact-list'
   ));
 
-  if (!prefersReduced && revealTargets.length) {
+  if (revealTargets.length) {
     var ticking = false;
     function updateReveal() {
       var vh = window.innerHeight;
