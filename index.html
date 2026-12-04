@@ -90,7 +90,7 @@
   .btn-line { border: 2px solid var(--accent); color: #F0C98A; }
   .btn-line:hover { background: var(--accent); color: var(--on-accent); }
 
-  section { padding: 100px 0; }
+  section { padding: 100px 0; scroll-margin-top: 90px; }
   .alt-bg { background: var(--bg-alt); }
   .label { color: var(--primary); font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: block; }
   .heading { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 24px; max-width: 620px; }
@@ -138,7 +138,10 @@
   .ticker span { white-space: nowrap; font-size: 1.02rem; color: #EBD8C4; }
   .ticker span strong { color: #fff; font-weight: 700; }
   @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .ticker { animation: none; } html { scroll-behavior: auto; } }
+
+  .stars { color: #F0C98A; letter-spacing: 3px; font-size: 1.05rem; margin-bottom: 18px; }
+  .stars-num { color: #EBD8C4; letter-spacing: normal; font-size: 0.85rem; font-family: 'Karla', sans-serif; margin-left: 4px; }
+  .stars-mini { color: #F0C98A; letter-spacing: 1px; margin-right: 4px; }
 
   /* VISIT */
   .visit-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
@@ -349,20 +352,21 @@
   <div class="wrap">
     <span class="label">Asiakkaat</span>
     <h2 class="heading">Sanat jotka puhuvat puolestaan</h2>
+    <div class="stars" aria-label="5 tähteä viidestä">★★★★★ <span class="stars-num">5/5</span></div>
     <p class="featured-quote">"Erittäin hyvää ja autenttista thaimaalaista ruokaa! Iso suositus."
       <cite>Juuso Pätäri, Local Guide</cite>
     </p>
   </div>
   <div class="ticker-mask">
     <div class="ticker">
-      <span><strong>Kevin Cheung</strong> — "Excellent food &amp; excellent service!"</span>
-      <span><strong>slendy's proxy</strong> — "Tosi hyvä asiakaspalvelu ja erinomainen ruoka."</span>
-      <span><strong>Tea Rosenberg</strong> — "Kodikas ja viihtyisä paikka. Hyvä hinta-laatusuhde."</span>
-      <span><strong>Atte Leskinen</strong> — "Todella hyvää autenttista thairuokaa, isot annokset."</span>
-      <span><strong>Kevin Cheung</strong> — "Excellent food &amp; excellent service!"</span>
-      <span><strong>slendy's proxy</strong> — "Tosi hyvä asiakaspalvelu ja erinomainen ruoka."</span>
-      <span><strong>Tea Rosenberg</strong> — "Kodikas ja viihtyisä paikka. Hyvä hinta-laatusuhde."</span>
-      <span><strong>Atte Leskinen</strong> — "Todella hyvää autenttista thairuokaa, isot annokset."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Kevin Cheung</strong> — "Excellent food &amp; excellent service!"</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>slendy's proxy</strong> — "Tosi hyvä asiakaspalvelu ja erinomainen ruoka."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Tea Rosenberg</strong> — "Kodikas ja viihtyisä paikka. Hyvä hinta-laatusuhde."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Atte Leskinen</strong> — "Todella hyvää autenttista thairuokaa, isot annokset."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Kevin Cheung</strong> — "Excellent food &amp; excellent service!"</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>slendy's proxy</strong> — "Tosi hyvä asiakaspalvelu ja erinomainen ruoka."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Tea Rosenberg</strong> — "Kodikas ja viihtyisä paikka. Hyvä hinta-laatusuhde."</span>
+      <span><span class="stars-mini" aria-hidden="true">★★★★★</span> <strong>Atte Leskinen</strong> — "Todella hyvää autenttista thairuokaa, isot annokset."</span>
     </div>
   </div>
 </section>
@@ -441,7 +445,7 @@
   function smoothScrollTo(targetY, duration) {
     var startY = window.scrollY;
     var diff = targetY - startY;
-    if (prefersReduced || !diff) { window.scrollTo(0, targetY); return; }
+    if (!diff) { window.scrollTo(0, targetY); return; }
     var startTime = null;
     function step(ts) {
       if (startTime === null) startTime = ts;
@@ -453,19 +457,19 @@
     requestAnimationFrame(step);
   }
 
-  var navHeight = navEl ? navEl.offsetHeight : 0;
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var hash = a.getAttribute('href');
-      if (hash === '#') {
+      if (hash === '#' || hash === '') {
         e.preventDefault();
         smoothScrollTo(0, 750);
         return;
       }
-      var target = document.querySelector(hash);
+      var target;
+      try { target = document.querySelector(hash); } catch (err) { target = null; }
       if (target) {
         e.preventDefault();
-        var y = target.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+        var y = target.getBoundingClientRect().top + window.scrollY - 90;
         smoothScrollTo(Math.max(0, y), 750);
       }
     });
