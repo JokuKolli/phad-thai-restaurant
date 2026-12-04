@@ -195,12 +195,12 @@
       radial-gradient(circle at 47% 88%, #F0C98A 0, transparent 1.8%);
     background-size: 320px 320px, 400px 400px, 240px 240px;
   }
-  .hero-inner > * { opacity: 0; transform: translateY(16px); animation: hero-up 0.85s ease forwards; }
+  .hero-inner > * { transform: translateY(26px); animation: hero-up 0.85s ease forwards; }
   .hero-tag { animation-delay: 0.05s; }
   .hero h1 { animation-delay: 0.2s; }
   .hero p.sub { animation-delay: 0.36s; }
   .hero-actions { animation-delay: 0.52s; }
-  @keyframes hero-up { to { opacity: 1; transform: none; } }
+  @keyframes hero-up { to { transform: none; } }
 
   /* SCROLL-TIED REVEAL: opacity/transform set per frame by JS as you scroll,
      so elements fade and slide in at the pace of the scroll itself rather
@@ -485,8 +485,9 @@
         var rect = el.getBoundingClientRect();
         var progress = (startLine - rect.top) / (startLine - endLine);
         progress = Math.max(0, Math.min(1, progress));
-        el.style.opacity = progress;
-        el.style.transform = 'translateY(' + (18 * (1 - progress)) + 'px)';
+        /* Ei opacity-häivytystä: teksti/kuva pysyy aina täysin näkyvänä ja
+           kontrastisena, liikkuu vain paikalleen scrollin tahdissa. */
+        el.style.transform = 'translateY(' + (28 * (1 - progress)) + 'px)';
       });
       ticking = false;
     }
