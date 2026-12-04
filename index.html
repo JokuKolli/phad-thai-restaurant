@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phad Thai Restaurant — Urheilukatu 36, Helsinki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DC2626' stroke-width='1.8'%3E%3Cpath d='M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -133,8 +134,7 @@
   }
   .featured-quote cite { display: block; font-style: normal; font-family: 'Karla', sans-serif; font-size: 0.9rem; color: #F0C98A; margin-top: 16px; }
   .ticker-mask { width: 100%; overflow: hidden; border-top: 1px solid rgba(245,231,216,0.2); border-bottom: 1px solid rgba(245,231,216,0.2); }
-  .ticker { display: flex; gap: 56px; padding: 24px 0; width: max-content; animation: ticker-scroll 38s linear infinite; }
-  .ticker:hover { animation-play-state: paused; }
+  .ticker { display: flex; gap: 56px; padding: 24px 0; width: max-content; animation: ticker-scroll 32s linear infinite; }
   .ticker span { white-space: nowrap; font-size: 1.02rem; color: #EBD8C4; }
   .ticker span strong { color: #fff; font-weight: 700; }
   @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -160,29 +160,96 @@
   footer .fname { font-family: 'Playfair Display SC', serif; color: #E9C9B4; font-size: 1rem; margin-bottom: 8px; }
 
   @media (max-width: 860px) {
-    nav ul { display: none; }
+    nav ul {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: rgba(26,11,10,0.98); backdrop-filter: blur(10px);
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+    }
+    nav ul.open { max-height: 280px; }
+    nav ul li { border-top: 1px solid rgba(240,201,138,0.15); }
+    nav ul a { display: block; padding: 16px 6%; }
     .story-grid, .menu-layout, .visit-grid { grid-template-columns: 1fr; }
     .story-photo .cap { position: static; margin-top: 14px; border-radius: 0; }
     .menu-photo-stack { position: static; flex-direction: row; overflow-x: auto; }
     .menu-photo-stack img { aspect-ratio: 4/5; width: 160px; flex-shrink: 0; }
     section { padding: 64px 0; }
   }
+
+  /* MOBILE NAV TOGGLE */
+  .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; color: #F0C98A; }
+  .nav-toggle svg { width: 24px; height: 24px; }
+  @media (max-width: 860px) {
+    .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  }
+  nav.scrolled { box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+
+  /* HERO: texture + entrance */
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.1;
+    background-image:
+      radial-gradient(circle at 18% 22%, #F0C98A 0, transparent 2.2%),
+      radial-gradient(circle at 83% 64%, #F0C98A 0, transparent 2.2%),
+      radial-gradient(circle at 47% 88%, #F0C98A 0, transparent 1.8%);
+    background-size: 320px 320px, 400px 400px, 240px 240px;
+  }
+  .hero-inner > * { opacity: 0; transform: translateY(16px); animation: hero-up 0.85s ease forwards; }
+  .hero-tag { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero p.sub { animation-delay: 0.36s; }
+  .hero-actions { animation-delay: 0.52s; }
+  @keyframes hero-up { to { opacity: 1; transform: none; } }
+
+  /* SCROLL-TIED REVEAL: opacity/transform set per frame by JS as you scroll,
+     so elements fade and slide in at the pace of the scroll itself rather
+     than snapping in once. Default state here is fully visible, so the
+     page looks right even before the script runs or if JS is off. */
+  .heading, .dish, .story-photo, .menu-photo-stack img, .map-frame, .hours-list, .contact-list {
+    opacity: 1; transform: none; will-change: opacity, transform;
+  }
+
+  /* HOVER POLISH */
+  .dish { transition: padding-left 0.25s ease, border-color 0.25s ease; }
+  .dish:hover { padding-left: 12px; border-color: var(--primary); }
+  .story-photo { transition: transform 0.3s ease; }
+  .story-photo:hover { transform: translateY(-4px); }
+  .story-photo img { transition: box-shadow 0.3s ease; }
+  .story-photo:hover img { box-shadow: 0 24px 48px rgba(69,10,10,0.26); }
+  .menu-photo-stack img { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .menu-photo-stack img:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(69,10,10,0.22); }
+
+  footer { position: relative; }
+  footer::before {
+    content: ""; position: absolute; top: 0; left: 6%; right: 6%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-inner > * { animation: none; opacity: 1; transform: none; }
+    .heading, .dish, .story-photo, .menu-photo-stack img, .map-frame, .hours-list, .contact-list {
+      opacity: 1; transform: none; transition: none;
+    }
+  }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="brand">
+  <a class="brand" href="#" style="text-decoration:none; cursor:pointer;">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/><path d="M9.5 13.5c0 1.8 1.2 3 2.5 3" stroke-linecap="round"/></svg>
     <span class="brand-name">Lounasravintola Phad Thai</span>
-  </div>
+  </a>
   <ul>
     <li><a href="#tarina">Tarina</a></li>
     <li><a href="#menu">Menu</a></li>
     <li><a href="#arvostelut">Arvostelut</a></li>
     <li><a href="#kaynti">Sijainti</a></li>
   </ul>
-  <a class="nav-call" href="tel:+358401877979">Soita</a>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <a class="nav-call" href="tel:+358401877979">Soita</a>
+    <button class="nav-toggle" aria-label="Avaa valikko" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
 </nav>
 
 <header class="hero">
@@ -342,5 +409,100 @@
   <p style="margin-top:14px; opacity:0.8; font-size:0.88rem;">Baan Sabai Oy · Y-tunnus 3206630-3 · Verkkolaskutusosoite 003732066303 · Välittäjä 003723327487 (APIX Messaging)</p>
 </footer>
 
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.querySelector('nav ul');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  var navEl = document.querySelector('nav');
+  if (navEl) {
+    window.addEventListener('scroll', function () {
+      navEl.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+  }
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Pehmeä, hieman "raahaava" vieritys ankkurilinkeille (nav, logo, hero-napit) --- */
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function smoothScrollTo(targetY, duration) {
+    var startY = window.scrollY;
+    var diff = targetY - startY;
+    if (prefersReduced || !diff) { window.scrollTo(0, targetY); return; }
+    var startTime = null;
+    function step(ts) {
+      if (startTime === null) startTime = ts;
+      var elapsed = ts - startTime;
+      var progress = Math.min(1, elapsed / duration);
+      window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var navHeight = navEl ? navEl.offsetHeight : 0;
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var hash = a.getAttribute('href');
+      if (hash === '#') {
+        e.preventDefault();
+        smoothScrollTo(0, 750);
+        return;
+      }
+      var target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        var y = target.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+        smoothScrollTo(Math.max(0, y), 750);
+      }
+    });
+  });
+
+  /* --- Scrollin tahtiin sidottu "latautuminen": elementit haalistuu/liukuu
+     sisään sen mukaan miten paljon niitä on vieritetty näkyviin, ei kerralla --- */
+  var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
+    '.heading, .dish, .story-photo, .menu-photo-stack img, .map-frame, .hours-list, .contact-list'
+  ));
+
+  if (!prefersReduced && revealTargets.length) {
+    var ticking = false;
+    function updateReveal() {
+      var vh = window.innerHeight;
+      var startLine = vh * 0.92;
+      var endLine = vh * 0.5;
+      revealTargets.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        var progress = (startLine - rect.top) / (startLine - endLine);
+        progress = Math.max(0, Math.min(1, progress));
+        el.style.opacity = progress;
+        el.style.transform = 'translateY(' + (18 * (1 - progress)) + 'px)';
+      });
+      ticking = false;
+    }
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(updateReveal);
+        ticking = true;
+      }
+    }
+    updateReveal();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  }
+})();
+</script>
 </body>
 </html>
